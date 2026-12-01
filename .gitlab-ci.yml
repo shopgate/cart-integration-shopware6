@@ -86,6 +86,9 @@ newman:
       - DOCKER_IMAGE: 'dockware/shopware:6.7.14.1'
         PLATFORM_BRANCH: '6.7.14.1'
         PHP_VERSION: '8.3'
+      - DOCKER_IMAGE: 'dockware/shopware:6.7.16.2'
+        PLATFORM_BRANCH: '6.7.16.2'
+        PHP_VERSION: '8.3'
   except:
     - tags
   script:
