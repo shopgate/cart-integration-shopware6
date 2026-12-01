@@ -14397,13 +14397,7 @@
                           ]
                         },
                         "method": "POST",
-                        "header": [
-                          {
-                            "key": "indexing-behavior",
-                            "value": "disable-indexing",
-                            "type": "text"
-                          }
-                        ],
+                        "header": [],
                         "body": {
                           "mode": "raw",
                           "raw": "{\r\n    \"id\": \"{{created_product_manual_sort_test_id}}\",\r\n    \"name\": \"API: test delete type\",\r\n    \"translations\": {\r\n        \"de-DE\": {\r\n            \"name\": \"API: test delete type (DE)\"\r\n        }\r\n    },\r\n    \"productNumber\": \"API.MANUAL.CAT.ASSIGNED.TO.TEST.DELETE.TYPE\",\r\n    \"stock\": 10,\r\n    \"taxId\": \"{{gen_tax_reduced_id}}\",\r\n    \"price\": [\r\n        {\r\n            \"currencyId\": \"{{gen_salesChannel_currency_id}}\",\r\n            \"gross\": 15,\r\n            \"net\": 10,\r\n            \"linked\": false\r\n        }\r\n    ],\r\n    \"categories\": [\r\n        {\r\n            \"id\": \"{{created_category_manual_id}}\"\r\n        }\r\n    ],\r\n    \"visibilities\": [\r\n        {\r\n            \"salesChannelId\": \"{{gen_salesChannel_id}}\",\r\n            \"visibility\": 30\r\n        }\r\n    ]\r\n}",
@@ -14687,13 +14681,7 @@
                           ]
                         },
                         "method": "POST",
-                        "header": [
-                          {
-                            "key": "indexing-behavior",
-                            "value": "disable-indexing",
-                            "type": "text"
-                          }
-                        ],
+                        "header": [],
                         "body": {
                           "mode": "raw",
                           "raw": "{\r\n    \"id\": \"{{created_product_manual_sort_test_id}}\",\r\n    \"name\": \"API: test delete type\",\r\n    \"translations\": {\r\n        \"de-DE\": {\r\n            \"name\": \"API: test delete type (DE)\"\r\n        }\r\n    },\r\n    \"productNumber\": \"API.MANUAL.CAT.ASSIGNED.TO.TEST.DELETE.TYPE\",\r\n    \"stock\": 10,\r\n    \"taxId\": \"{{gen_tax_reduced_id}}\",\r\n    \"price\": [\r\n        {\r\n            \"currencyId\": \"{{gen_salesChannel_currency_id}}\",\r\n            \"gross\": 15,\r\n            \"net\": 10,\r\n            \"linked\": false\r\n        }\r\n    ],\r\n    \"categories\": [\r\n        {\r\n            \"id\": \"{{created_category_manual_id}}\"\r\n        }\r\n    ],\r\n    \"visibilities\": [\r\n        {\r\n            \"salesChannelId\": \"{{gen_salesChannel_id}}\",\r\n            \"visibility\": 30\r\n        }\r\n    ]\r\n}",
@@ -14976,13 +14964,7 @@
                           ]
                         },
                         "method": "POST",
-                        "header": [
-                          {
-                            "key": "indexing-behavior",
-                            "value": "disable-indexing",
-                            "type": "text"
-                          }
-                        ],
+                        "header": [],
                         "body": {
                           "mode": "raw",
                           "raw": "{\r\n    \"id\": \"{{created_product_manual_sort_test_id}}\",\r\n    \"name\": \"API: test delete type\",\r\n    \"translations\": {\r\n        \"de-DE\": {\r\n            \"name\": \"API: test delete type (DE)\"\r\n        }\r\n    },\r\n    \"productNumber\": \"API.MANUAL.CAT.ASSIGNED.TO.TEST.DELETE.TYPE\",\r\n    \"stock\": 10,\r\n    \"taxId\": \"{{gen_tax_reduced_id}}\",\r\n    \"price\": [\r\n        {\r\n            \"currencyId\": \"{{gen_salesChannel_currency_id}}\",\r\n            \"gross\": 15,\r\n            \"net\": 10,\r\n            \"linked\": false\r\n        }\r\n    ],\r\n    \"categories\": [\r\n        {\r\n            \"id\": \"{{created_category_manual_id}}\"\r\n        }\r\n    ],\r\n    \"visibilities\": [\r\n        {\r\n            \"salesChannelId\": \"{{gen_salesChannel_id}}\",\r\n            \"visibility\": 30\r\n        }\r\n    ]\r\n}",
@@ -15265,13 +15247,7 @@
                           ]
                         },
                         "method": "POST",
-                        "header": [
-                          {
-                            "key": "indexing-behavior",
-                            "value": "disable-indexing",
-                            "type": "text"
-                          }
-                        ],
+                        "header": [],
                         "body": {
                           "mode": "raw",
                           "raw": "{\r\n    \"id\": \"{{created_product_manual_sort_test_id}}\",\r\n    \"name\": \"API: test delete type\",\r\n    \"translations\": {\r\n        \"de-DE\": {\r\n            \"name\": \"API: test delete type (DE)\"\r\n        }\r\n    },\r\n    \"productNumber\": \"API.MANUAL.CAT.ASSIGNED.TO.TEST.DELETE.TYPE\",\r\n    \"stock\": 10,\r\n    \"taxId\": \"{{gen_tax_reduced_id}}\",\r\n    \"price\": [\r\n        {\r\n            \"currencyId\": \"{{gen_salesChannel_currency_id}}\",\r\n            \"gross\": 15,\r\n            \"net\": 10,\r\n            \"linked\": false\r\n        }\r\n    ],\r\n    \"categories\": [\r\n        {\r\n            \"id\": \"{{created_category_manual_id}}\"\r\n        }\r\n    ],\r\n    \"visibilities\": [\r\n        {\r\n            \"salesChannelId\": \"{{gen_salesChannel_id}}\",\r\n            \"visibility\": 30\r\n        }\r\n    ]\r\n}",
@@ -15627,13 +15603,7 @@
                           ]
                         },
                         "method": "POST",
-                        "header": [
-                          {
-                            "key": "indexing-behavior",
-                            "value": "disable-indexing",
-                            "type": "text"
-                          }
-                        ],
+                        "header": [],
                         "body": {
                           "mode": "raw",
                           "raw": "{\r\n    \"id\": \"{{created_product_manual_sort_test_id}}\",\r\n    \"name\": \"API: test delete type\",\r\n    \"translations\": {\r\n        \"de-DE\": {\r\n            \"name\": \"API: test delete type (DE)\"\r\n        }\r\n    },\r\n    \"productNumber\": \"API.MANUAL.CAT.ASSIGNED.TO.TEST.DELETE.TYPE\",\r\n    \"stock\": 10,\r\n    \"taxId\": \"{{gen_tax_reduced_id}}\",\r\n    \"price\": [\r\n        {\r\n            \"currencyId\": \"{{gen_salesChannel_currency_id}}\",\r\n            \"gross\": 15,\r\n            \"net\": 10,\r\n            \"linked\": false\r\n        }\r\n    ],\r\n    \"categories\": [\r\n        {\r\n            \"id\": \"{{created_category_manual_id}}\"\r\n        }\r\n    ],\r\n    \"visibilities\": [\r\n        {\r\n            \"salesChannelId\": \"{{gen_salesChannel_id}}\",\r\n            \"visibility\": 30\r\n        }\r\n    ]\r\n}",
@@ -15917,13 +15887,7 @@
                           ]
                         },
                         "method": "POST",
-                        "header": [
-                          {
-                            "key": "indexing-behavior",
-                            "value": "disable-indexing",
-                            "type": "text"
-                          }
-                        ],
+                        "header": [],
                         "body": {
                           "mode": "raw",
                           "raw": "{\r\n    \"id\": \"{{created_product_manual_sort_test_id}}\",\r\n    \"name\": \"API: test delete type\",\r\n    \"translations\": {\r\n        \"de-DE\": {\r\n            \"name\": \"API: test delete type (DE)\"\r\n        }\r\n    },\r\n    \"productNumber\": \"API.MANUAL.CAT.ASSIGNED.TO.TEST.DELETE.TYPE\",\r\n    \"stock\": 10,\r\n    \"taxId\": \"{{gen_tax_reduced_id}}\",\r\n    \"price\": [\r\n        {\r\n            \"currencyId\": \"{{gen_salesChannel_currency_id}}\",\r\n            \"gross\": 15,\r\n            \"net\": 10,\r\n            \"linked\": false\r\n        }\r\n    ],\r\n    \"categories\": [\r\n        {\r\n            \"id\": \"{{created_category_manual_id}}\"\r\n        }\r\n    ],\r\n    \"visibilities\": [\r\n        {\r\n            \"salesChannelId\": \"{{gen_salesChannel_id}}\",\r\n            \"visibility\": 30\r\n        }\r\n    ]\r\n}",
@@ -16206,13 +16170,7 @@
                           ]
                         },
                         "method": "POST",
-                        "header": [
-                          {
-                            "key": "indexing-behavior",
-                            "value": "disable-indexing",
-                            "type": "text"
-                          }
-                        ],
+                        "header": [],
                         "body": {
                           "mode": "raw",
                           "raw": "{\r\n    \"id\": \"{{created_product_manual_sort_test_id}}\",\r\n    \"name\": \"API: test delete type\",\r\n    \"translations\": {\r\n        \"de-DE\": {\r\n            \"name\": \"API: test delete type (DE)\"\r\n        }\r\n    },\r\n    \"productNumber\": \"API.MANUAL.CAT.ASSIGNED.TO.TEST.DELETE.TYPE\",\r\n    \"stock\": 10,\r\n    \"taxId\": \"{{gen_tax_reduced_id}}\",\r\n    \"price\": [\r\n        {\r\n            \"currencyId\": \"{{gen_salesChannel_currency_id}}\",\r\n            \"gross\": 15,\r\n            \"net\": 10,\r\n            \"linked\": false\r\n        }\r\n    ],\r\n    \"categories\": [\r\n        {\r\n            \"id\": \"{{created_category_manual_id}}\"\r\n        }\r\n    ],\r\n    \"visibilities\": [\r\n        {\r\n            \"salesChannelId\": \"{{gen_salesChannel_id}}\",\r\n            \"visibility\": 30\r\n        }\r\n    ]\r\n}",
@@ -16495,13 +16453,7 @@
                           ]
                         },
                         "method": "POST",
-                        "header": [
-                          {
-                            "key": "indexing-behavior",
-                            "value": "disable-indexing",
-                            "type": "text"
-                          }
-                        ],
+                        "header": [],
                         "body": {
                           "mode": "raw",
                           "raw": "{\r\n    \"id\": \"{{created_product_manual_sort_test_id}}\",\r\n    \"name\": \"API: test delete type\",\r\n    \"translations\": {\r\n        \"de-DE\": {\r\n            \"name\": \"API: test delete type (DE)\"\r\n        }\r\n    },\r\n    \"productNumber\": \"API.MANUAL.CAT.ASSIGNED.TO.TEST.DELETE.TYPE\",\r\n    \"stock\": 10,\r\n    \"taxId\": \"{{gen_tax_reduced_id}}\",\r\n    \"price\": [\r\n        {\r\n            \"currencyId\": \"{{gen_salesChannel_currency_id}}\",\r\n            \"gross\": 15,\r\n            \"net\": 10,\r\n            \"linked\": false\r\n        }\r\n    ],\r\n    \"categories\": [\r\n        {\r\n            \"id\": \"{{created_category_manual_id}}\"\r\n        }\r\n    ],\r\n    \"visibilities\": [\r\n        {\r\n            \"salesChannelId\": \"{{gen_salesChannel_id}}\",\r\n            \"visibility\": 30\r\n        }\r\n    ]\r\n}",
@@ -17658,13 +17610,7 @@
                   ]
                 },
                 "method": "POST",
-                "header": [
-                  {
-                    "key": "indexing-behavior",
-                    "value": "disable-indexing",
-                    "type": "text"
-                  }
-                ],
+                "header": [],
                 "body": {
                   "mode": "raw",
                   "raw": "{\r\n    \"id\": \"{{created_product_manual_sort_test_id}}\",\r\n    \"name\": \"Main product with manual cat assingment\",\r\n    \"translations\": {\r\n        \"de-DE\": {\r\n            \"name\": \"Main product with manual cat assingment (DE)\"\r\n        }\r\n    },\r\n    \"productNumber\": \"API.MANUAL.CAT.ASSIGNED\",\r\n    \"stock\": 10,\r\n    \"taxId\": \"{{gen_tax_reduced_id}}\",\r\n    \"price\": [\r\n        {\r\n            \"currencyId\": \"{{gen_salesChannel_currency_id}}\",\r\n            \"gross\": 15,\r\n            \"net\": 10,\r\n            \"linked\": false\r\n        }\r\n    ],\r\n    \"categories\": [\r\n        {\r\n            \"id\": \"{{created_category_manual_id}}\"\r\n        }\r\n    ],\r\n    \"visibilities\": [\r\n        {\r\n            \"salesChannelId\": \"{{gen_salesChannel_id}}\",\r\n            \"visibility\": 30\r\n        }\r\n    ]\r\n}",
