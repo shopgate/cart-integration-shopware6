@@ -8,6 +8,7 @@ use Doctrine\DBAL\ParameterType;
 use Shopgate\Shopware\Catalog\Product\Sort\SortTree;
 use Shopgate\Shopware\System\Db\DatabaseUtilityTrait;
 use Shopgate\Shopware\System\Log\FallbackLogger;
+use Shopware\Core\Content\Category\CategoryDefinition;
 use Shopware\Core\Content\Category\CategoryEntity;
 use Shopware\Core\Content\Product\ProductEntity;
 use Shopware\Core\Defaults;
@@ -35,6 +36,8 @@ class ProductMapBridge
     {
         $writeCount = 0;
         $page = 1;
+        // counts across all pages; a static inside the closure would restart on every page (SG-387)
+        $position = 0;
         $channelId = Uuid::fromBytesToHex($channel['sales_channel_id']);
         $channelLangId = Uuid::fromBytesToHex($channel['language_id']);
         do {
@@ -43,8 +46,7 @@ class ProductMapBridge
             $pageCount = ceil($result->getTotal() / self::PAGE_LIMIT);
             $products = $result->getEntities();
             $batch = $products->map(
-                function (ProductEntity $product) use ($category, $channel, $channelId, $channelLangId, $result) {
-                    static $position = 0;
+                function (ProductEntity $product) use ($category, $channel, $channelId, $channelLangId, $result, &$position) {
                     $this->logger->logDetails('Writing entry', [
                         'product_id' => $product->getParentId() ?: $product->getId(),
                         'category_id' => $category->getId(),
@@ -221,6 +223,50 @@ class ProductMapBridge
         $query->andWhere('cat.version_id = :live');
         $query->setParameter('ids', Uuid::fromHexToBytesList($productIds), $this->getBinaryParameterType());
         $query->setParameter('live', Uuid::fromHexToBytes(Defaults::LIVE_VERSION), ParameterType::BINARY);
+
+        return $query->executeQuery()->fetchAllAssociative();
+    }
+
+    /**
+     * Stream categories in which the products (or their parents) are currently
+     * written to our map. Covers products that left a stream: product_stream_mapping
+     * no longer lists them, but their old category still has to be rebuilt (SG-387)
+     *
+     * @return array{id: string}[]
+     * @throws Exception
+     */
+    public function getMappedStreamCategoryIds(array $productIds): array
+    {
+        $live = Uuid::fromHexToBytes(Defaults::LIVE_VERSION);
+        $ids = Uuid::fromHexToBytesList($productIds);
+        // our map stores the parent id for variants. Resolved upfront, so the map lookup below
+        // stays a single IN on its primary key prefix (an OR with a subquery scans whole categories)
+        $parentIds = $this->db->createQueryBuilder()
+            ->select('DISTINCT p.parent_id')
+            ->from('product', 'p')
+            ->andWhere('p.id IN (:ids)')
+            ->andWhere('p.version_id = :live')
+            ->andWhere('p.parent_id IS NOT NULL')
+            ->setParameter('ids', $ids, $this->getBinaryParameterType())
+            ->setParameter('live', $live, ParameterType::BINARY)
+            ->executeQuery()
+            ->fetchFirstColumn();
+
+        $query = $this->db->createQueryBuilder();
+        $query->select('DISTINCT cat.id');
+        $query->from('shopgate_go_category_product_mapping', 'map');
+        $query->innerJoin(
+            'map',
+            'category',
+            'cat',
+            'cat.id = map.category_id AND cat.version_id = map.category_version_id'
+        );
+        $query->andWhere('map.product_id IN (:ids)');
+        $query->andWhere('map.product_version_id = :live');
+        $query->andWhere('cat.product_assignment_type = :streamType');
+        $query->setParameter('ids', array_values(array_unique(array_merge($ids, $parentIds))), $this->getBinaryParameterType());
+        $query->setParameter('live', $live, ParameterType::BINARY);
+        $query->setParameter('streamType', CategoryDefinition::PRODUCT_ASSIGNMENT_TYPE_PRODUCT_STREAM);
 
         return $query->executeQuery()->fetchAllAssociative();
     }

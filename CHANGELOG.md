@@ -1,3 +1,8 @@
+# 3.10.7
+- fixed duplicate category sort positions in the "performant" index write mode for categories with more than 25 products
+- fixed products staying in the Shopgate sort order of a dynamic product group category after they no longer match the product group
+- confirmed compatibility with Shopware 6.7.16
+
 # 3.10.6
 - fixed slow product and category saves in the Administration: the Shopgate category sort order is now updated by the message queue instead of within the save request
 - added config "Update category sort order in the background (message queue)", enabled by default. It requires a running message queue worker (CLI worker recommended); shops without a worker can disable it to update the sort order within the save request as before

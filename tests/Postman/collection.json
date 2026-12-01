@@ -9562,6 +9562,123 @@
                       "response": []
                     },
                     {
+                      "name": "SW: leave stream (old release date)",
+                      "event": [
+                        {
+                          "listen": "test",
+                          "script": {
+                            "exec": [
+                              "pm.test(\"Updated single entity\", function () {",
+                              "    pm.response.to.have.status(204);",
+                              "});"
+                            ],
+                            "type": "text/javascript",
+                            "packages": {}
+                          }
+                        }
+                      ],
+                      "protocolProfileBehavior": {
+                        "disabledSystemHeaders": {}
+                      },
+                      "request": {
+                        "auth": {
+                          "type": "bearer",
+                          "bearer": [
+                            {
+                              "key": "token",
+                              "value": "{{gen_access_token}}",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "method": "PATCH",
+                        "header": [],
+                        "url": {
+                          "raw": "{{sw_endpoint_api}}/product/:prodId",
+                          "host": [
+                            "{{sw_endpoint_api}}"
+                          ],
+                          "path": [
+                            "product",
+                            ":prodId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "prodId",
+                              "value": "199b694d09c3445197de33aa1e3ccf5f"
+                            }
+                          ]
+                        },
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n    \"releaseDate\": \"2024-01-01\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        }
+                      },
+                      "response": []
+                    },
+                    {
+                      "name": "SW: check prod / cat map after leaving",
+                      "event": [
+                        {
+                          "listen": "test",
+                          "script": {
+                            "exec": [
+                              "pm.test(\"Status code is 200\", function () {",
+                              "    pm.response.to.have.status(200);",
+                              "});",
+                              "",
+                              "pm.test(\"Product that left the stream is removed (SG-387)\", function () {",
+                              "    var jsonData = pm.response.json();",
+                              "    const base = pm.environment.get('gen_category_baseline_count')",
+                              "    pm.expect(jsonData.meta.total).to.be.eq(base);",
+                              "});"
+                            ],
+                            "type": "text/javascript",
+                            "packages": {}
+                          }
+                        }
+                      ],
+                      "request": {
+                        "auth": {
+                          "type": "bearer",
+                          "bearer": [
+                            {
+                              "key": "token",
+                              "value": "{{gen_access_token}}",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n    \"filter\": [\n        {\n            \"type\": \"multi\",\n            \"operator\": \"and\",\n            \"queries\": [\n                {\n                    \"type\": \"equals\",\n                    \"field\": \"categoryId\",\n                    \"value\": \"fc7ca24d35414e898818d18890f006b3\"\n                }\n            ]\n        }\n    ]\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{sw_endpoint_api}}/search/shopgate-go-category-product-mapping",
+                          "host": [
+                            "{{sw_endpoint_api}}"
+                          ],
+                          "path": [
+                            "search",
+                            "shopgate-go-category-product-mapping"
+                          ]
+                        }
+                      },
+                      "response": []
+                    },
+                    {
                       "name": "SW: delete prod",
                       "event": [
                         {
@@ -13526,7 +13643,7 @@
                   "script": {
                     "exec": [
                       "pm.test(\"Successfully changed config\", function () {\r",
-                      "    pm.response.to.have.status(200);\r",
+                      "    pm.response.to.have.status(204);\r",
                       "});"
                     ],
                     "type": "text/javascript",
@@ -13560,7 +13677,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"f008a85247ed4053885b61b2d492fe2a\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerWriteType\",\r\n                \"configurationValue\": \"performant\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                  "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerWriteType\": \"performant\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -13568,13 +13685,13 @@
                   }
                 },
                 "url": {
-                  "raw": "{{sw_endpoint_api}}/_action/sync",
+                  "raw": "{{sw_endpoint_api}}/_action/system-config",
                   "host": [
                     "{{sw_endpoint_api}}"
                   ],
                   "path": [
                     "_action",
-                    "sync"
+                    "system-config"
                   ]
                 }
               },
@@ -14168,14 +14285,93 @@
               "response": []
             },
             {
-              "name": "SW: Change DB write mode",
+              "name": "SW: create cat (30 products)",
               "event": [
                 {
                   "listen": "test",
                   "script": {
                     "exec": [
-                      "pm.test(\"Successfully chnaged config\", function () {\r",
-                      "    pm.response.to.have.status(200);\r",
+                      "pm.test(\"Created single entity\", function () {\r",
+                      "    pm.response.to.have.status(204);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {}
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{gen_access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"id\": \"5c1e2f3a4b5d4e6f8a9b0c1d2e3f4a5b\",\n    \"displayNestedProducts\": true,\n    \"parentId\": \"{{category_freeTime_id}}\",\n    \"afterCategoryId\": \"{{created_category_noFreeShip_id}}\",\n    \"type\": \"page\",\n    \"productAssignmentType\": \"product\",\n    \"name\": \"API: Performant 30 products category\",\n    \"cmsPageId\": \"{{gen_cms_page_default_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{sw_endpoint_api}}/category",
+                  "host": [
+                    "{{sw_endpoint_api}}"
+                  ],
+                  "path": [
+                    "category"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "SW: create 30 products",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "// SG-387: more products than one listing page (25) to check numbering across pages",
+                      "const payload = [];",
+                      "for (let i = 1; i <= 30; i++) {",
+                      "    payload.push({",
+                      "        id: '5c1e2f3a4b5d4e6f8a9b0c1d2e3f40' + i.toString(16).padStart(2, '0'),",
+                      "        name: 'API: performant sort ' + i,",
+                      "        productNumber: 'API.SG.PERF.SORT.' + i,",
+                      "        stock: 10,",
+                      "        taxId: pm.environment.get('gen_tax_reduced_id'),",
+                      "        price: [{currencyId: pm.environment.get('gen_salesChannel_currency_id'), gross: 15, net: 10, linked: false}],",
+                      "        categories: [{id: '5c1e2f3a4b5d4e6f8a9b0c1d2e3f4a5b'}],",
+                      "        visibilities: [{salesChannelId: pm.environment.get('gen_salesChannel_id'), visibility: 30}]",
+                      "    });",
+                      "}",
+                      "pm.variables.set('gen_perf_products_payload', JSON.stringify({",
+                      "    'write-product': {entity: 'product', action: 'upsert', payload: payload}",
+                      "}));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Created products\", function () {",
+                      "    pm.response.to.have.status(200);",
                       "});"
                     ],
                     "type": "text/javascript",
@@ -14209,7 +14405,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"f008a85247ed4053885b61b2d492fe2a\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerWriteType\",\r\n                \"configurationValue\": \"safe\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                  "raw": "{{gen_perf_products_payload}}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -14224,6 +14420,256 @@
                   "path": [
                     "_action",
                     "sync"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "SW: check 30 unique sort orders",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"Sort order is unique across listing pages (performant)\", function () {",
+                      "    const jsonData = pm.response.json();",
+                      "    pm.expect(jsonData.meta.total).to.be.eq(30);",
+                      "    const sortOrders = jsonData.data.map(item => item.attributes.sortOrder).sort((a, b) => a - b);",
+                      "    const expected = Array.from({length: 30}, (_, i) => i + 1);",
+                      "    pm.expect(sortOrders, 'Every product needs its own position from 30 down to 1').to.eql(expected);",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{gen_access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"limit\": 100,\n    \"total-count-mode\": 1,\n    \"filter\": [\n        {\n            \"type\": \"multi\",\n            \"operator\": \"and\",\n            \"queries\": [\n                {\n                    \"type\": \"equals\",\n                    \"field\": \"categoryId\",\n                    \"value\": \"5c1e2f3a4b5d4e6f8a9b0c1d2e3f4a5b\"\n                }\n            ]\n        }\n    ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{sw_endpoint_api}}/search/shopgate-go-category-product-mapping",
+                  "host": [
+                    "{{sw_endpoint_api}}"
+                  ],
+                  "path": [
+                    "search",
+                    "shopgate-go-category-product-mapping"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "SW: delete 30 products",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "exec": [
+                      "const payload = [];",
+                      "for (let i = 1; i <= 30; i++) {",
+                      "    payload.push({id: '5c1e2f3a4b5d4e6f8a9b0c1d2e3f40' + i.toString(16).padStart(2, '0')});",
+                      "}",
+                      "pm.variables.set('gen_perf_products_delete', JSON.stringify({",
+                      "    'delete-product': {entity: 'product', action: 'delete', payload: payload}",
+                      "}));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Deleted products\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "accept": true
+                }
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{gen_access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{{gen_perf_products_delete}}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{sw_endpoint_api}}/_action/sync",
+                  "host": [
+                    "{{sw_endpoint_api}}"
+                  ],
+                  "path": [
+                    "_action",
+                    "sync"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "SW: delete cat (30 products)",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Created single entity\", function () {\r",
+                      "    pm.response.to.have.status(204);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {}
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{gen_access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{sw_endpoint_api}}/category/:catId",
+                  "host": [
+                    "{{sw_endpoint_api}}"
+                  ],
+                  "path": [
+                    "category",
+                    ":catId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "catId",
+                      "value": "5c1e2f3a4b5d4e6f8a9b0c1d2e3f4a5b"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "SW: Change DB write mode",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Successfully chnaged config\", function () {\r",
+                      "    pm.response.to.have.status(204);\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disabledSystemHeaders": {
+                  "accept": true
+                }
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{gen_access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerWriteType\": \"safe\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{sw_endpoint_api}}/_action/system-config",
+                  "host": [
+                    "{{sw_endpoint_api}}"
+                  ],
+                  "path": [
+                    "_action",
+                    "system-config"
                   ]
                 }
               },
@@ -14307,7 +14753,7 @@
                           "script": {
                             "exec": [
                               "pm.test(\"Successfully changed config\", function () {\r",
-                              "    pm.response.to.have.status(200);\r",
+                              "    pm.response.to.have.status(204);\r",
                               "});"
                             ],
                             "type": "text/javascript",
@@ -14341,7 +14787,7 @@
                         ],
                         "body": {
                           "mode": "raw",
-                          "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"f008a85247ed4053885b61b2d492fe2a\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerWriteType\",\r\n                \"configurationValue\": \"performant\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                          "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerWriteType\": \"performant\"\n}",
                           "options": {
                             "raw": {
                               "language": "json"
@@ -14349,13 +14795,13 @@
                           }
                         },
                         "url": {
-                          "raw": "{{sw_endpoint_api}}/_action/sync",
+                          "raw": "{{sw_endpoint_api}}/_action/system-config",
                           "host": [
                             "{{sw_endpoint_api}}"
                           ],
                           "path": [
                             "_action",
-                            "sync"
+                            "system-config"
                           ]
                         }
                       },
@@ -14596,7 +15042,7 @@
                           "script": {
                             "exec": [
                               "pm.test(\"Successfully changed config\", function () {\r",
-                              "    pm.response.to.have.status(200);\r",
+                              "    pm.response.to.have.status(204);\r",
                               "});"
                             ],
                             "type": "text/javascript",
@@ -14630,7 +15076,7 @@
                         ],
                         "body": {
                           "mode": "raw",
-                          "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"7f2f651bef104856b008df0796651497\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerDeleteType\",\r\n                \"configurationValue\": \"always\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                          "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerDeleteType\": \"always\"\n}",
                           "options": {
                             "raw": {
                               "language": "json"
@@ -14638,13 +15084,13 @@
                           }
                         },
                         "url": {
-                          "raw": "{{sw_endpoint_api}}/_action/sync",
+                          "raw": "{{sw_endpoint_api}}/_action/system-config",
                           "host": [
                             "{{sw_endpoint_api}}"
                           ],
                           "path": [
                             "_action",
-                            "sync"
+                            "system-config"
                           ]
                         }
                       },
@@ -14879,7 +15325,7 @@
                           "script": {
                             "exec": [
                               "pm.test(\"Successfully changed config\", function () {\r",
-                              "    pm.response.to.have.status(200);\r",
+                              "    pm.response.to.have.status(204);\r",
                               "});"
                             ],
                             "type": "text/javascript",
@@ -14913,7 +15359,7 @@
                         ],
                         "body": {
                           "mode": "raw",
-                          "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"7f2f651bef104856b008df0796651497\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerDeleteType\",\r\n                \"configurationValue\": \"full\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                          "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerDeleteType\": \"full\"\n}",
                           "options": {
                             "raw": {
                               "language": "json"
@@ -14921,13 +15367,13 @@
                           }
                         },
                         "url": {
-                          "raw": "{{sw_endpoint_api}}/_action/sync",
+                          "raw": "{{sw_endpoint_api}}/_action/system-config",
                           "host": [
                             "{{sw_endpoint_api}}"
                           ],
                           "path": [
                             "_action",
-                            "sync"
+                            "system-config"
                           ]
                         }
                       },
@@ -15162,7 +15608,7 @@
                           "script": {
                             "exec": [
                               "pm.test(\"Successfully changed config\", function () {\r",
-                              "    pm.response.to.have.status(200);\r",
+                              "    pm.response.to.have.status(204);\r",
                               "});"
                             ],
                             "type": "text/javascript",
@@ -15196,7 +15642,7 @@
                         ],
                         "body": {
                           "mode": "raw",
-                          "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"7f2f651bef104856b008df0796651497\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerDeleteType\",\r\n                \"configurationValue\": \"never\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                          "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerDeleteType\": \"never\"\n}",
                           "options": {
                             "raw": {
                               "language": "json"
@@ -15204,13 +15650,13 @@
                           }
                         },
                         "url": {
-                          "raw": "{{sw_endpoint_api}}/_action/sync",
+                          "raw": "{{sw_endpoint_api}}/_action/system-config",
                           "host": [
                             "{{sw_endpoint_api}}"
                           ],
                           "path": [
                             "_action",
-                            "sync"
+                            "system-config"
                           ]
                         }
                       },
@@ -15451,7 +15897,7 @@
                           "script": {
                             "exec": [
                               "pm.test(\"Successfully chnaged config\", function () {\r",
-                              "    pm.response.to.have.status(200);\r",
+                              "    pm.response.to.have.status(204);\r",
                               "});"
                             ],
                             "type": "text/javascript",
@@ -15485,7 +15931,7 @@
                         ],
                         "body": {
                           "mode": "raw",
-                          "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"f008a85247ed4053885b61b2d492fe2a\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerWriteType\",\r\n                \"configurationValue\": \"safe\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                          "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerWriteType\": \"safe\"\n}",
                           "options": {
                             "raw": {
                               "language": "json"
@@ -15493,13 +15939,13 @@
                           }
                         },
                         "url": {
-                          "raw": "{{sw_endpoint_api}}/_action/sync",
+                          "raw": "{{sw_endpoint_api}}/_action/system-config",
                           "host": [
                             "{{sw_endpoint_api}}"
                           ],
                           "path": [
                             "_action",
-                            "sync"
+                            "system-config"
                           ]
                         }
                       },
@@ -15518,7 +15964,7 @@
                           "script": {
                             "exec": [
                               "pm.test(\"Successfully changed config\", function () {\r",
-                              "    pm.response.to.have.status(200);\r",
+                              "    pm.response.to.have.status(204);\r",
                               "});"
                             ],
                             "type": "text/javascript",
@@ -15552,7 +15998,7 @@
                         ],
                         "body": {
                           "mode": "raw",
-                          "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"7f2f651bef104856b008df0796651497\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerDeleteType\",\r\n                \"configurationValue\": null,\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                          "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerDeleteType\": null\n}",
                           "options": {
                             "raw": {
                               "language": "json"
@@ -15560,13 +16006,13 @@
                           }
                         },
                         "url": {
-                          "raw": "{{sw_endpoint_api}}/_action/sync",
+                          "raw": "{{sw_endpoint_api}}/_action/system-config",
                           "host": [
                             "{{sw_endpoint_api}}"
                           ],
                           "path": [
                             "_action",
-                            "sync"
+                            "system-config"
                           ]
                         }
                       },
@@ -15802,7 +16248,7 @@
                           "script": {
                             "exec": [
                               "pm.test(\"Successfully changed config\", function () {\r",
-                              "    pm.response.to.have.status(200);\r",
+                              "    pm.response.to.have.status(204);\r",
                               "});"
                             ],
                             "type": "text/javascript",
@@ -15836,7 +16282,7 @@
                         ],
                         "body": {
                           "mode": "raw",
-                          "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"7f2f651bef104856b008df0796651497\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerDeleteType\",\r\n                \"configurationValue\": \"always\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                          "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerDeleteType\": \"always\"\n}",
                           "options": {
                             "raw": {
                               "language": "json"
@@ -15844,13 +16290,13 @@
                           }
                         },
                         "url": {
-                          "raw": "{{sw_endpoint_api}}/_action/sync",
+                          "raw": "{{sw_endpoint_api}}/_action/system-config",
                           "host": [
                             "{{sw_endpoint_api}}"
                           ],
                           "path": [
                             "_action",
-                            "sync"
+                            "system-config"
                           ]
                         }
                       },
@@ -16085,7 +16531,7 @@
                           "script": {
                             "exec": [
                               "pm.test(\"Successfully changed config\", function () {\r",
-                              "    pm.response.to.have.status(200);\r",
+                              "    pm.response.to.have.status(204);\r",
                               "});"
                             ],
                             "type": "text/javascript",
@@ -16119,7 +16565,7 @@
                         ],
                         "body": {
                           "mode": "raw",
-                          "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"7f2f651bef104856b008df0796651497\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerDeleteType\",\r\n                \"configurationValue\": \"full\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                          "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerDeleteType\": \"full\"\n}",
                           "options": {
                             "raw": {
                               "language": "json"
@@ -16127,13 +16573,13 @@
                           }
                         },
                         "url": {
-                          "raw": "{{sw_endpoint_api}}/_action/sync",
+                          "raw": "{{sw_endpoint_api}}/_action/system-config",
                           "host": [
                             "{{sw_endpoint_api}}"
                           ],
                           "path": [
                             "_action",
-                            "sync"
+                            "system-config"
                           ]
                         }
                       },
@@ -16368,7 +16814,7 @@
                           "script": {
                             "exec": [
                               "pm.test(\"Successfully changed config\", function () {\r",
-                              "    pm.response.to.have.status(200);\r",
+                              "    pm.response.to.have.status(204);\r",
                               "});"
                             ],
                             "type": "text/javascript",
@@ -16402,7 +16848,7 @@
                         ],
                         "body": {
                           "mode": "raw",
-                          "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"7f2f651bef104856b008df0796651497\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerDeleteType\",\r\n                \"configurationValue\": \"never\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                          "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerDeleteType\": \"never\"\n}",
                           "options": {
                             "raw": {
                               "language": "json"
@@ -16410,13 +16856,13 @@
                           }
                         },
                         "url": {
-                          "raw": "{{sw_endpoint_api}}/_action/sync",
+                          "raw": "{{sw_endpoint_api}}/_action/system-config",
                           "host": [
                             "{{sw_endpoint_api}}"
                           ],
                           "path": [
                             "_action",
-                            "sync"
+                            "system-config"
                           ]
                         }
                       },
@@ -16705,7 +17151,7 @@
                       "script": {
                         "exec": [
                           "pm.test(\"Successfully changed config\", function () {\r",
-                          "    pm.response.to.have.status(200);\r",
+                          "    pm.response.to.have.status(204);\r",
                           "});"
                         ],
                         "type": "text/javascript",
@@ -16739,7 +17185,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\r\n    \"write-system-config\": {\r\n        \"entity\": \"system_config\",\r\n        \"action\": \"upsert\",\r\n        \"payload\": [\r\n            {\r\n                \"id\": \"7f2f651bef104856b008df0796651497\",\r\n                \"configurationKey\": \"SgateShopgatePluginSW6.config.indexerDeleteType\",\r\n                \"configurationValue\": \"always\",\r\n                \"salesChannelId\": null\r\n            }\r\n        ]\r\n    }\r\n}",
+                      "raw": "{\n    \"SgateShopgatePluginSW6.config.indexerDeleteType\": \"always\"\n}",
                       "options": {
                         "raw": {
                           "language": "json"
@@ -16747,13 +17193,13 @@
                       }
                     },
                     "url": {
-                      "raw": "{{sw_endpoint_api}}/_action/sync",
+                      "raw": "{{sw_endpoint_api}}/_action/system-config",
                       "host": [
                         "{{sw_endpoint_api}}"
                       ],
                       "path": [
                         "_action",
-                        "sync"
+                        "system-config"
                       ]
                     }
                   },
@@ -37565,7 +38011,8 @@
           "var getToken = true;",
           "if (!pm.environment.get('gen_token_expires') || !pm.environment.get('gen_access_token')) {",
           "    console.log('Token or expiry date are missing');",
-          "} else if (pm.environment.get('gen_token_expires') <= (new Date()).getTime()) {",
+          "// renew 60 s early: a request started just before expiry got a 401 and broke the following requests",
+          "} else if (pm.environment.get('gen_token_expires') - 60000 <= (new Date()).getTime()) {",
           "    console.log('Token is expired');",
           "} else {",
           "    getToken = false;",
